@@ -1,0 +1,3 @@
+<code>template</code> is a lean, mean, proven tool for creating skeletons of files. The rules are simple, the flexibility is great, and it's been in use by one project or another since the mid-80s. You may have encountered it under the name <code>istemplate</code>, where the ''is'' stands for my former consultancy ''Inland Sea''. Inland Sea is long gone, but <code>template</code> persists.
+
+You can see the template man page [[template man page|here]].
