@@ -1,0 +1,126 @@
+ NAME
+       template - Create files from templates, add templates to existing files
+ 
+ SYNOPSIS
+       template [ -dDlLvVo ] [ -e extension ] [ -T template-list ]  [  file  [
+       file ... ] ]
+ 
+ DESCRIPTION
+       template  creates  or  modifies  files for use in accordance with local
+       standards.  It can be used to initialize files  for  such  source  code
+       control  systems  as cvs(1) or svn(1), or simply to grab standard forms
+       from a library.
+ 
+       template looks at the file name(s) you have given, then tries to  match
+       them  up to a series of templates.  If it finds a match, it will use it
+       as a guide for building the file.  Should file already  exist  template
+       will  put  a  copy of what it finds at the front of file.  Otherwise it
+       copy the template to a new file named file.
+ 
+       If no file name is given but there is enough information  to  select  a
+       template, template will print that template on stdout.
+ 
+ TEMPLATES
+       template’s matching rules are fairly simple.  It looks first for a tem-
+       plate whose name exactly matches the file name you gave.  If  there  is
+       no  such  template, it will look at whatever follows the last period in
+       the file name (the extension) and use it as the name of  the  template.
+       If  that fails, it will give you an error message.  For example, if you
+       give the command
+              template doc.me
+       it will first look for a template with the name doc.me.  If not  found,
+       it will then look for a template with the name me.
+ 
+       If you give the command
+              template Makefile
+       it will look for a template with the name Makefile.
+ 
+       If you’re still confused, use the ‘verbose’ version of template,
+              template -V doc.me
+       This  will  make  template  tell you in detail what it would do to make
+       doc.me, but not actually do anything.
+ 
+ TEMPLATE DIRECTORIES
+       template looks for templates in a  number  of  places.   This  list  of
+       places  is  called  the  template_list.  The template_list is a list of
+       directories whose names are separated by colons.  If you  let  template
+       decide on it’s own, it will use the template list
+              ./.Templates:$HOME/.Templates:/usr/lib/Templates
+       Thus  it  would look first in a directory named .Templates in your cur-
+       rent directory, then in a  directory  named  .Templates  in  your  home
+       directory,  then  in  a  system directory named /usr/bin/Templates.  It
+       will look through these one by one until it  either  finds  a  template
+       file or runs out of places to look.
+ 
+       There  are  a number of ways to change the template list.  If the envi-
+       ronment variable TEMPLATES is present, it will be used  as  a  template
+       list  instead  of  the  default list.  Alternatively, you can specify a
+       template list with the -T switch (see below).  The use of -T will over-
+       ride  the  use  of  the  ‘‘TEMPLATES’’ environment variable.  In either
+       case, you can add the system default by simply putting the name DEFAULT
+       in the list.  The system default will be inserted at that point.
+ 
+ OPTIONS
+       -l   This  will  cause  template to print out the names of all the tem-
+            plate directories it will search though.
+ 
+       -L   This will cause template to print out the names of  all  the  tem-
+            plate directories it will search though along with the contents of
+            each directory.
+ 
+       -v   Verbose.  This will cause template to tell you what it’s doing  in
+            the process of creating files.
+ 
+       -V   Verbose  but no action.  This will cause template to tell you what
+            it would do in the process of creating files, but does not  create
+            or change any files.  This is very useful for beginners who aren’t
+            sure how all of this works.
+ 
+       -e extension
+            This will cause template to override the normal rules  for  deter-
+            mining template names and act as if the extension (the part of the
+            file name following the last period) was extension.  Thus the com-
+            mand  template  -e  text  Makefile would look for a template named
+            Makefile.text.  This is very handy if you’d like to have one stan-
+            dard  Makefile for writing code and another for writing documents.
+ 
+       -o   Use standard out.  Will make the resultant template file be placed
+            on  stdout  rather than a file.  Useful when creating templates of
+            functions, many of which may be in the same file.  In vi, the com-
+            mand  :r !template -o func.c would print out a template for func.c
+            which vi would insert into the file you are editing.
+ 
+       -T   Define a new template directory list for this run only.  This is a
+            list  of  directories, separated by colons, which will be searched
+            for templates.  See TEMPLATE DIRECTORIES (above) for details.
+ 
+       -d   Force debugging on.  This is usually useful only for someone  try-
+            ing to fix bugs in template, not for regular users.
+ 
+       -D   Force debugging off.
+ 
+ FILES
+       /usr/lib/Templates, $HOME/.Templates,
+ 
+ ENVIRONMENT VARIABLES
+       TEMPLATES: A list of template directories, as defined above.
+ 
+ SEE ALSO
+       cvs(1), svn(1), make(1)
+ 
+ DIAGNOSTICS
+       Hopefully self-explaining.
+ 
+ BUGS
+       None known.  Please report them to the author.
+ 
+ AUTHOR
+       Steve Simmons, scs@di.org
+ 
+ COPYRIGHT STATUS
+       Copyright  1993  Steven  C.  Simmons.   Freely redistributable provided
+       copyright notices remain intact.  For details see the source code.
+ 
+ 
+ 
+                                 June 27, 1993                    template(1L)</pre>
